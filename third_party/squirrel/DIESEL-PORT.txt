@@ -1,0 +1,22 @@
+Squirrel 2.2.4 stable, altered for the Diesel engine port
+==========================================================
+
+This folder is an ALTERED version of Squirrel 2.2.4 stable by Alberto
+Demichelis (licence in COPYRIGHT, unchanged). The source was taken from the
+first commit of https://github.com/wtnbgo/squirrel2 ("ver 2.2.4 initial
+commit", 42869d6), which imports 2.2.4 unchanged; only the files the engine
+builds are kept (no documentation, samples or command-line interpreter).
+
+Every change is marked "diesel-port" in a comment. Files changed:
+
+  include/squirrel.h      32-bit script integers on 64-bit systems; SQHash and
+                          SQRawObjectVal pointer-sized; SQ_OBJECT_RAWINIT on
+  squirrel/sqobject.h     SQ_OBJECT_RAWINIT in integer and float assignments
+  squirrel/sqcompiler.cpp constant values cleared before they are set
+  squirrel/sqtable.h      hash of 64-bit pointers
+  squirrel/sqopcodes.h    opcode 0x3D TOSTRING (used by the game's scripts)
+  squirrel/sqvm.cpp       TOSTRING; the root table's delegate answers lookups
+                          (only used when the engine runs with placeholders)
+  squirrel/sqbaselib.cpp  errors of script threads reported
+  squirrel/squtils.h      builds with a recent clang
+  squirrel/sqpcheader.h   builds with a recent clang
