@@ -1,0 +1,21 @@
+# Build outputs
+build/
+build-ffmpeg-macos/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# Static libraries gathered by android/prepare-deps.sh and build-ffmpeg.sh
+android/deps/
+# SDL 3 source tree, extracted from the official archive (see docs/building.md)
+third_party/sdl3-src/
+# Game files, saves and captures never belong in this repository
+*.npk
+*.exe
+*.dll
+*.npf
+*.nut
+*.wmv
+*.ogg
+*.cso
+saves/
