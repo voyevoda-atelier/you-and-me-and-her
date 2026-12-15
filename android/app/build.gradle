@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+}
+
+// SDL 3 sources: -Pdiesel.sdl3=<folder> or gradle.properties.
+def sdl3 = rootProject.file(providers.gradleProperty('diesel.sdl3').getOrElse('../third_party/sdl3-src/SDL3-3.4.10'))
+if (!new File(sdl3, 'CMakeLists.txt').isFile()) {
+    throw new GradleException("diesel.sdl3 (${sdl3}) is not an SDL 3 source tree")
+}
+
+// Static libraries (android/prepare-deps.sh or build-ffmpeg.sh): -Pdiesel.deps=<folder>.
+def deps = rootProject.file(providers.gradleProperty('diesel.deps').getOrElse('deps/arm64-v8a'))
+
+android {
+    namespace 'org.github.diesel.totono'
+    compileSdk 35
+    ndkVersion '28.0.13004108'
+
+    defaultConfig {
+        // The game's data is read from /sdcard/Totono.
+        applicationId 'org.github.diesel.totono'
+        minSdk 29
+        targetSdk 34
+        versionCode 8
+        versionName '0.8'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                targets 'main', 'SDL3-shared'
+                arguments '-DANDROID_STL=c++_static', "-DDIESEL_SDL3_SOURCE=${sdl3.absolutePath}",
+                        '-DCMAKE_BUILD_TYPE=Release', "-DDIESEL_DEPS=${deps.absolutePath}"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            version '3.31.1'
+            path '../../CMakeLists.txt'
+            buildStagingDirectory 'build/cmake'
+        }
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java', new File(sdl3, 'android-project/app/src/main/java')]
+            // Licences of the libraries in the app (licences/), as
+            // assets/licences/ in the APK.
+            assets.srcDirs += [new File(buildDir, 'generated/licence-assets')]
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Debug signature (the usual debug.keystore) with optimised native code.
+            debuggable true
+            jniDebuggable false
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// licences/ -> build/generated/licence-assets/licences (packed as assets).
+def copyLicences = tasks.register('copyLicences', Copy) {
+    from new File(projectDir, '../../licences')
+    into new File(buildDir, 'generated/licence-assets/licences')
+}
+preBuild.dependsOn copyLicences
