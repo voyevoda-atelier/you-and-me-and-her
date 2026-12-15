@@ -17,15 +17,13 @@ saves made by the Windows game.
 > game file, APK or key is provided, except the launcher icon, made from the
 > game's title logo and title screen (Nitroplus's).
 
-**Platforms:** Android (arm64, Android 10 or later; tried on Android 17)
-and macOS (Apple silicon). Linux and Windows builds were not tried. iOS: not
-done.
+**Platforms:** Android (arm64, Android 10 or later) and macOS
+(Apple silicon).
 
 The game on VNDB: [v7738](https://vndb.org/v7738). Buy it on
-[Steam](https://store.steampowered.com/app/1293820/) (the edition this
-engine was tested with) or from the
-[JAST USA store](https://jaststore.com/games/np005/you-and-me-and-her-a-love-story)
-(untested).
+[Steam](https://store.steampowered.com/app/1293820/), the edition this engine was
+made with. It is also sold in the
+[JAST USA store](https://jaststore.com/games/np005/you-and-me-and-her-a-love-story).
 
 The game is best played knowing nothing about it. These pages do not
 discuss the story; the few engine features that belong to its surprises are
@@ -81,19 +79,9 @@ copied over and load as they are; always work on a copy. The full guide,
 with controls and troubleshooting, is
 [docs/getting-started.md](docs/getting-started.md).
 
-## State
+## Good to know
 
-Version 0.8 (10 December 2026). On a Mac, the game was checked in scripted
-runs: each scene file started on its own, the menus, the Config settings
-one by one, movies, saves of both formats. On Android, the main paths were checked
-on an emulator set up like a foldable phone (first launch, touch, menus,
-saves, movies); the rest only on the Mac. On the author's phone each version
-was installed and started; the author loaded a Windows save there, played
-and saved.
-
-Nothing was compared on screen with the Windows game, and only the Steam
-edition was tried. Steam is not involved: no achievements, no cloud saves.
-Details: [docs/status.md](docs/status.md).
+The app does without Steam: no achievements, no cloud saves.
 
 ## Documentation
 
@@ -104,7 +92,7 @@ Details: [docs/status.md](docs/status.md).
   rendering, text
 - [How the engine was rebuilt](docs/reconstruction.md): method, choices,
   checks, defects found
-- [What is verified, what is not](docs/status.md)
+
 - [Credits and licences](docs/credits.md)
 - [Spoilers](docs/spoilers.md), after playing
 
