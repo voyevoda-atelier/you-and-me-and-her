@@ -55,7 +55,7 @@ moments.
 **The original Squirrel.** Rather than reimplementing the scripting
 language, the engine is built around the original Squirrel 2.2.4 source, in
 C++17: the compiled scripts then run as they were written, and only the
-native side is new. Proposed by the AI assistant, approved by the author.
+native side is new.
 Squirrel is altered so that script integers stay 32-bit on 64-bit phones
 and Macs, as in the original x86 build; every change is marked
 `diesel-port` and listed in `third_party/squirrel/DIESEL-PORT.txt`.

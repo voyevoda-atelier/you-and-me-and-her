@@ -81,6 +81,4 @@ This is a personal hobby project. The author chose the game and the
 approach (a new engine rather than emulation), provided the game files and
 the Windows saves, made the choices credited to the author in
 [reconstruction.md](reconstruction.md#choices-along-the-way), and has played
-the port on a phone and reported what was wrong in play. An AI assistant did most of the reverse
-engineering and wrote the engine, the app and the documentation, under the
-author's direction.
+the port on a phone and reported what was wrong in play. [About the author](https://voyevoda-atelier.github.io/blog/behind-the-atelier/).

@@ -118,7 +118,7 @@ The first line of `Android/data/org.github.diesel.totono/files/data-path.txt`
 | `index does not decrypt (wrong key…)` in the log | The executable is from another edition than the archives: copy the one from the same installation. |
 | The "All files access" page opens at every start | The permission was not granted: allow the app on that page. |
 | The game is small, with wide black bars | The phone is upright: turn it sideways. |
-| The app closed by itself | Open it again from its icon. This can be normal: see [spoilers.md](spoilers.md) after playing. |
+| The app closed by itself | Open it again from its icon. If it closes again at the same place, open an issue. |
 | A slot from Windows does not load | Check that `system.dat`, `common` and the slot folders were copied together into `files/saves/1.00`. |
 
 The engine's log goes to `logcat` with the tag `diesel`
